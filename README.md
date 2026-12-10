@@ -1,139 +1,206 @@
-# RetailLens — Retail Sales & Profitability Intelligence System
+# RetailLens
 
-## Overview
+## Retail Sales & Profitability Intelligence System
 
-RetailLens is an end-to-end business intelligence project designed to transform retail transaction data into actionable insights that support strategic and operational business decisions.
+RetailLens is an end-to-end business intelligence project that transforms retail transaction data into actionable insights through automated data preparation, statistical analysis, customer segmentation and business performance reporting.
 
-The project combines data preparation, statistical analysis, database management, SQL analytics and interactive dashboards to investigate retail business performance.
+## Project Overview
 
-## Business Objectives
+The project investigates retail sales performance, product profitability, discount effectiveness, customer purchasing behaviour, geographical performance and operational efficiency using the Sample Superstore dataset.
 
-- Analyse sales revenue and profitability.
-- Identify high-performing and underperforming products.
-- Investigate customer purchasing behaviour.
-- Evaluate the relationship between discounts and profitability.
-- Analyse regional sales performance.
-- Investigate product returns and shipping performance.
-- Develop interactive business intelligence dashboards.
-- Provide evidence-based business recommendations.
+The objective is to demonstrate how data science and business intelligence techniques can support evidence-based business decisions.
 
-## Dataset
+## Executive Performance Summary
 
-The project uses the Sample Superstore dataset provided by Tableau.
-
-Initial data profiling identified:
-
-| Metric | Value |
+| Business metric | Result |
 |---|---:|
-| Unique transaction row IDs | 10,194 |
+| Total revenue | $2,326,534.35 |
+| Total profit | $292,296.81 |
+| Overall profit margin | 12.56% |
+| Transaction records | 10,194 |
 | Unique orders | 5,111 |
 | Unique customers | 804 |
-| Unique product IDs | 1,862 |
-| Countries/regions | 2 |
-| Sales regions | 4 |
-| Product categories | 3 |
-| Product subcategories | 17 |
-| Returns worksheet records | 296 |
+| Analytical products | 1,894 |
+| Units sold | 38,654 |
+| Average order value | $455.20 |
+| Revenue growth across observed years | 50.91% |
+| Repeat purchase rate | 98.51% |
+| Order return rate | 5.79% |
+| Average time until shipment | 3.96 days |
 
-Data source: https://public.tableau.com/app/resources/sample-data
+## Key Business Findings
+
+### 1. Sales Performance
+
+Revenue increased by 50.91% between 2023 and 2026 in the sample dataset. November was the strongest calendar month across the observed years.
+
+### 2. Product Profitability
+
+306 analytical products recorded negative net profit, with combined net losses of $77,634.
+
+Technology was the most profitable category, while Tables was the least profitable subcategory.
+
+### 3. Revenue Concentration
+
+Approximately 22.54% of products accounted for at least 80% of total recorded revenue, highlighting the importance of product prioritisation.
+
+### 4. Discount Effectiveness
+
+Discounted transactions recorded an aggregate profit margin of -2.82%, compared with 29.56% for non-discounted transactions.
+
+Discounts above 40% were associated with combined net losses of $100,029.73.
+
+### 5. Customer Intelligence
+
+RFM analysis classified 804 customers into eight customer segments.
+
+164 customers were classified as At Risk or Cannot Lose Them, representing $619,947.88 in historical revenue.
+
+### 6. Regional Performance
+
+West was the most profitable region, while Central recorded the lowest regional profit margin.
+
+Twelve state and province locations recorded combined net losses of $98,373.62.
+
+### 7. Operational Performance
+
+912 orders took more than five days to ship. The observed return-rate difference between slower and regular shipments was only 0.29 percentage points.
+
+## Analytical Visualisations
+
+### Monthly Revenue Trend
+
+![Monthly Revenue](images/eda/02_monthly_revenue.png)
+
+### Product Subcategory Profitability
+
+![Product Profitability](images/eda/10_subcategory_profitability.png)
+
+### Product Revenue Concentration
+
+![Pareto Analysis](images/eda/15_product_pareto_analysis.png)
+
+### Discount and Profitability
+
+![Discount Analysis](images/eda/17_discount_profit_margin.png)
+
+### Customer Segmentation
+
+![Customer Segmentation](images/eda/23_customer_segments.png)
+
+### Regional Profitability
+
+![Regional Performance](images/eda/35_regional_category_heatmap.png)
 
 ## Technology Stack
+
+### Implemented
 
 - Python
 - Pandas
 - NumPy
 - Matplotlib
 - Seaborn
+- Pytest
+- Git and GitHub
+
+### Planned
+
 - PostgreSQL
 - SQL
 - Power BI
-- Git and GitHub
+- Dimensional data modelling
+
+## Data Engineering and Quality Assurance
+
+- Automated data inspection and profiling.
+- Data quality auditing.
+- Standardisation of column names and data types.
+- Product identifier disambiguation using deterministic hashing.
+- Integration of order return information.
+- Creation of 17 analytical features.
+- Financial reconciliation.
+- Implementation of 20 automated data quality tests.
+
+All 20 automated tests passed during development.
+
+The final analytical dataset contains 40 variables, with the original transaction count and financial totals preserved.
 
 ## Project Architecture
 
-Raw Excel Data → Data Profiling → Data Cleaning and Validation → Exploratory Data Analysis → PostgreSQL → SQL Analytics → Power BI → Business Recommendations
+Raw Excel Dataset → Data Profiling → Data Cleaning → Feature Engineering → Automated Validation → Exploratory Data Analysis → Executive Reporting
 
-## Project Structure
+Planned extensions: PostgreSQL → SQL Analytics → Power BI Dashboards
 
-- data/raw: Original dataset
-- data/processed: Cleaned datasets
-- src: Python scripts
-- notebooks: Exploratory data analysis
-- sql: Database scripts and analytical queries
-- dashboard: Power BI dashboard files
-- reports: Data quality and analytical reports
-- tests: Automated validation tests
-- docs: Project documentation
-- images: Dashboard screenshots
+## Repository Structure
 
-## Project Roadmap
+- `src/` — Data preparation and analytical Python scripts.
+- `tests/` — Automated data quality tests.
+- `docs/` — Data dictionary and executive business report.
+- `images/eda/` — Analytical visualisations.
+- `data/raw/` — Original dataset, maintained locally.
+- `data/processed/` — Generated analytical datasets, maintained locally.
+- `reports/` — Generated analytical reports, maintained locally.
+- `requirements.txt` — Python environment dependencies.
 
-- [x] Project environment setup
-- [x] Dataset acquisition
-- [x] Initial data inspection
-- [x] Data profiling
-- [ ] Data quality audit review
-- [ ] Data cleaning and validation
-- [ ] Feature engineering
-- [ ] Exploratory data analysis
-- [ ] PostgreSQL database development
-- [ ] SQL business analysis
-- [ ] Power BI dashboard development
-- [ ] Business recommendations
-- [ ] Final project evaluation
+## Reproducing the Analysis
 
-## Project Status
+Obtain the Sample Superstore workbook corresponding to this project and place it in `data/raw/sample_-_superstore.xls`.
 
-## Data Preparation and Validation
+Dataset resources: https://public.tableau.com/app/resources/sample-data
 
-The data preparation pipeline successfully processed 10,194 retail transaction records while preserving the original financial totals.
+Create a Python virtual environment and install the required analytical libraries.
 
-### Data Quality Results
+Run the scripts in numerical order from 01 to 14.
 
-- Original records: 10,194
-- Cleaned records: 10,194
-- Missing values: 0
-- Duplicate row identifiers: 0
-- Original product identifiers: 1,862
-- Analytical product keys: 1,894
-- Unique customers: 804
-- Unique orders: 5,111
-- Returned orders: 296
+Run the automated validation tests using:
 
-### Financial Reconciliation
+`python -m pytest tests -v`
 
-| Metric | Verified Value |
-|---|---:|
-| Total Sales | $2,326,534.35 |
-| Total Profit | $292,296.81 |
-| Units Sold | 38,654 |
+The generated datasets, reports and visualisations will be stored in their respective project directories.
 
-### Feature Engineering
+The regression tests are specific to the workbook version used during development.
 
-Created 17 analytical features covering date-based analysis, profitability, discounts and shipping performance.
+## Project Documentation
 
-The final analytical dataset contains 40 variables.
+- [Data Dictionary](docs/data_dictionary.md)
+- [Executive Business Intelligence Report](docs/executive_business_report.md)
 
-### Automated Testing
+## Business Recommendations
 
-Implemented 20 automated data quality tests using Pytest to validate dataset integrity, financial reconciliation, analytical calculations and business rules.
+- Investigate product-specific discount limits.
+- Review pricing and costs for loss-making products.
+- Prioritise high-value inventory.
+- Develop targeted customer re-engagement strategies.
+- Investigate underperforming regional markets.
+- Collect detailed return reasons and refund information.
+- Improve seasonal demand planning.
 
-### Project Status
+## Analytical Limitations
 
-Phase 1: Project setup and data profiling — Completed.
+The project uses sample retail data rather than independently verified business records. The dataset includes future-dated observations relative to the development date.
 
-Phase 2: Data cleaning, validation and feature engineering — Completed.
+Correlation does not establish causation. RFM segmentation is rule-based and does not predict customer churn. Return records identify returned orders rather than individual returned products.
 
-Phase 3: Exploratory data analysis — In progress..
+Financial losses identified across different analytical dimensions may overlap and should not be added together.
 
+## Development Roadmap
+
+- [x] Phase 1 — Project setup and data profiling
+- [x] Phase 2 — Data cleaning and feature engineering
+- [x] Phase 3 — Exploratory data analysis and reporting
+- [ ] Phase 4 — PostgreSQL and SQL analytics
+- [ ] Phase 5 — Power BI dashboard development
+- [ ] Phase 6 — Portfolio publishing and final evaluation
 
 ## Author
 
-Makaita Leslie Mugadza
+**Makaita Leslie Mugadza**
 
 Junior Software Developer | Data Science and Systems
 
 University of Zimbabwe
 
-- GitHub: https://github.com/makah0720
-- LinkedIn: https://www.linkedin.com/in/makaita-mugadza-7aa783329/
+GitHub: https://github.com/makah0720
+
+LinkedIn: https://www.linkedin.com/in/makaita-mugadza-7aa783329/
