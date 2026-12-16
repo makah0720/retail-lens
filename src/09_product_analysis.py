@@ -73,6 +73,9 @@ def aggregate_performance(group_columns):
         .reset_index()
     )
 
+        # Align financial precision with PostgreSQL
+    result["profit"] = result["profit"].round(6)
+    
     result["profit_margin_pct"] = (
         result["profit"] /
         result["revenue"] * 100

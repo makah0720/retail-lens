@@ -93,9 +93,9 @@ Monitor revenue growth alongside profit margins.
 ## 4. Product Profitability
 
 The analysis identified
-306
+304
 loss-making analytical products, representing
-16.16%
+16.05%
 of the product portfolio.
 
 Their combined net losses amounted to
@@ -118,7 +118,7 @@ of total revenue.
 ### Recommendation
 
 Prioritise investigation of the
-130
+128
 high-revenue but unprofitable products.
 
 Review pricing, discount practices and procurement

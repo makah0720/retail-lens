@@ -18,3 +18,8 @@ Thumbs.db
 
 # Generated analytical reports
 reports/
+
+# Database credentials
+.env
+.env.*
+!.env.example

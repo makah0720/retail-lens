@@ -36,7 +36,7 @@ Revenue increased by 50.91% between 2023 and 2026 in the sample dataset. Novembe
 
 ### 2. Product Profitability
 
-306 analytical products recorded negative net profit, with combined net losses of $77,634.
+304 analytical products recorded negative net profit, with combined net losses of $77,634.
 
 Technology was the most profitable category, while Tables was the least profitable subcategory.
 
@@ -184,14 +184,47 @@ Correlation does not establish causation. RFM segmentation is rule-based and doe
 
 Financial losses identified across different analytical dimensions may overlap and should not be added together.
 
-## Development Roadmap
+## PostgreSQL Data Warehouse
 
-- [x] Phase 1 — Project setup and data profiling
-- [x] Phase 2 — Data cleaning and feature engineering
-- [x] Phase 3 — Exploratory data analysis and reporting
-- [ ] Phase 4 — PostgreSQL and SQL analytics
-- [ ] Phase 5 — Power BI dashboard development
-- [ ] Phase 6 — Portfolio publishing and final evaluation
+RetailLens includes a PostgreSQL analytical data warehouse
+deployed using Docker Compose.
+
+### Database Development Achievements
+
+- Implemented a star schema with one fact table and four dimension tables.
+- Successfully loaded and validated 10,194 transaction lines.
+- Developed 12 reusable analytical SQL views.
+- Implemented advanced SQL using JOINs, CTEs, subqueries and window functions.
+- Created nine additional database indexes.
+- Investigated query performance using EXPLAIN ANALYZE.
+- Reconciled financial calculations between Python and PostgreSQL.
+- Resolved floating-point precision discrepancies across 1,894 products.
+
+### Automated Quality Assurance
+
+- 20 Python data quality tests.
+- 40 PostgreSQL database tests.
+- 60 automated tests passed.
+- Zero test failures.
+
+### Database Documentation
+
+- [Database Architecture](docs/database_architecture.md)
+- [Data Warehouse Model](docs/database_model.md)
+
+### Development Status
+
+- [x] Project setup and data profiling
+- [x] Data cleaning and feature engineering
+- [x] Exploratory data analysis
+- [x] PostgreSQL data warehouse
+- [x] SQL analytical reporting
+- [x] Database optimisation
+- [x] Automated testing
+- [ ] Power BI dashboard development
+- [ ] Final portfolio publication
+
+
 
 ## Author
 
